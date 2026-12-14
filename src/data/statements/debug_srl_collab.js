@@ -30,6 +30,7 @@ export const debug_collab = {
     ],
     image: gatesXdebug_img,
     author: "Mattia Samiolo",
+    publishedAt: "2026-12-11",
     callToActionLink: app_login_url,
     callToActionText: "Explore the Value",
 };

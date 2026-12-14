@@ -22,14 +22,21 @@ const selectedArticle = ref(null);
 const currentPage = ref(1);
 const perPage = 4;
 
-// 2. Use props.articles instead of articles
+const sortedArticles = computed(() => {
+  return [...(props.articles || [])].sort((a, b) => {
+    const timeA = Date.parse(a.publishedAt || "") || 0;
+    const timeB = Date.parse(b.publishedAt || "") || 0;
+    return timeB - timeA;
+  });
+});
+
 const totalPages = computed(() => {
-  return Math.ceil((props.articles?.length || 0) / perPage);
+  return Math.ceil((sortedArticles.value.length || 0) / perPage);
 });
 
 const paginatedArticles = computed(() => {
   const start = (currentPage.value - 1) * perPage;
-  return (props.articles || []).slice(start, start + perPage);
+  return sortedArticles.value.slice(start, start + perPage);
 });
 
 // 3. Cast ID to handle both String and Number types
@@ -39,7 +46,7 @@ watchEffect(() => {
     selectedArticle.value = null;
     return;
   }
-  selectedArticle.value = props.articles.find(a => String(a.id) === String(id)) || null;
+  selectedArticle.value = sortedArticles.value.find(a => String(a.id) === String(id)) || null;
 });
 
 const openArticle = (article) => {

@@ -20,6 +20,7 @@ export const insight_from_clients = {
     ],
     image: "https://floating-gates-pub.nbg1.your-objectstorage.com/article_cad_mistakes.svg",
     author: "Mattia Samiolo",
+    publishedAt: "2026-09-21",
     callToActionLink: app_login_url,
     callToActionText: "Explore the Value",
 };

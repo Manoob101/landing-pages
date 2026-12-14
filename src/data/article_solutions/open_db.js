@@ -18,6 +18,7 @@ export const open_database =  {
         sub_content: "Collaboration is key—engineers, researchers, and institutions can all contribute to growing a shared resource.  Open source databases are not about competing with high-end proprietary systems, but about democratizing access to basic, reliable engineering data for everyone."}],
     image: "https://raw.githubusercontent.com/floating-gates/open-material-db/main/extras/header.webp",
     author: "Mattia Samiolo",
+    publishedAt: "2025-12-03",
     callToActionLink: "https://github.com/floating-gates/open-material-db",
   callToActionText: "Explore the Database",
 }

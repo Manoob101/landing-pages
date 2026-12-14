@@ -10,4 +10,4 @@ export const articles = [
     // insight_from_clients,
     breaking_silence,
     debug_collab
-];
+].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
