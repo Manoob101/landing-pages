@@ -20,35 +20,34 @@ How to read this file:
 - First I write what happen, then why its a problem, then the fix
 - Points are in the order a new user will hit them, start from login page
 
-
 ## How I rate issues
 
-Every issue get a **severity** from 0 to 4 (Nielsen scale). So the team can fix worst ones first.
+Every issue I give a **severity** 0 to 4 (Nielsen scale). So team can fix the worst ones first , not waste time on small things.
 
 | Severity | Meaning |
 |---|---|
-| 0 | Not really a problem |
-| 1 | Cosmetic. Fix if there is time |
-| 2 | Minor. User get confused but can continue |
-| 3 | Major. User get stuck or do wrong thing. Fix soon |
-| 4 | Blocker. User cannot finish the task. Fix before release |
+| 0 | Not a real problem, just my feeling |
+| 1 | Cosmetic. fix if have time |
+| 2 | Minor. user get confuse but can go forward |
+| 3 | Major. user stuck or do wrong thing. fix soon |
+| 4 | Blocker. user cant finish the task. must fix before release |
 
-Every issue also say which **usability rule** it break. I used Nielsen 10 heuristics:
+Also every issue say which **usability rule** its breaking. I used Nielsen 10 heuristics , this is the one most UX people use:
 
-1. Visibility of system status - app should tell what is happening
-2. Match with real world - use words the user know
-3. User control and freedom - easy undo and go back
-4. Consistency and standards - same thing look and work same everywhere
-5. Error prevention - stop mistakes before they happen
-6. Recognition rather than recall - show options, dont make user remember
-7. Flexibility and efficiency - fast for experts, simple for new users
-8. Minimal design - only show what is needed
-9. Help users with errors - clear error message and how to fix
-10. Help and documentation - help is easy to find
+1. Visibility of system status - app should tell user whats happening
+2. Match with real world - use words user know, not dev words
+3. User control and freedom - easy to undo , go back
+4. Consistency and standards - same thing should look and work same everywhere
+5. Error prevention - stop the mistake before it happen
+6. Recognition rather than recall - show the options, dont make user remember
+7. Flexibility and efficiency - fast for pro users, simple for new ones
+8. Minimal design - show only whats needed
+9. Help users with errors - error message should say what wrong and how to fix
+10. Help and documentation - help should be easy to find
 
 ## Summary
 
-Top problems first. Full details in Findings below.
+Worst problems on top. full details in Findings.
 
 | # | Issue | Screen | Severity | Heuristic |
 |---|---|---|---|---|
@@ -56,16 +55,15 @@ Top problems first. Full details in Findings below.
 
 ## Findings
 
-Each finding use this format:
+All findings follow same format:
 
 ```
-### Short title of the problem
+### Short title of problem
 Severity: 0-4
 Heuristic: number + name
 Where: screen > button or field
-What happen: what I did and what I saw
-Why its problem: how it hurt the user
+What happen: what I did and what I seen
+Why its problem: how it effect the user
 Fix: what to change
 Screenshot: shots/xx-name.jpg
 ```
-
