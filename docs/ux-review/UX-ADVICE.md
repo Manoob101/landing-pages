@@ -16,6 +16,6 @@ How I tested:
 - Test files: NIST STEP + PDF files (normal use) and ClutchContainement files (Revisions)
 
 How to read this file:
-- Every point have a screenshot from `ux-review-assets/shots/`
+- Every point have a screenshot from `shots/` folder (same place as this file)
 - First I write what happen, then why its a problem, then the fix
 - Points are in the order a new user will hit them, start from login page
