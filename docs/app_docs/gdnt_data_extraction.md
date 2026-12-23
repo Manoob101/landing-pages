@@ -1,39 +1,28 @@
 ---
 id: gdnt-recognition
-title: GD&T Recognition
-description: Gates read the tolerances from your drawing and put them on the 3D model
+title: GD&T Data Extraction
+description: Read the tolerances from the CAD model or from the PDF drawing
 ---
 
-GD&T say how precise each surface must be. Normally it stay in a PDF and somebody has to read it line by line. Gates extract it and place it on the 3D part.
+Gates can read the tolerances from the STEP file, or from the PDF drawing using AI.
 
-![GD&T placed on the 3D model](../../src/data/images/docs-images/gdt-on-model.png)
+![A part with its PDF drawing](../../src/data/images/docs-images/live-model-and-drawing.png "full")
 
-## What you need
+1. Open the project and press the play button.
+2. Choose **Extract Tolerances (3D/2D)**.
+3. Press **Run GD&T analysis**.
+4. Read the list under **Found Tolerances**.
 
-- A CAD file of the part , for example STEP
-- The GD&T drawing in PDF
+The labels also show on the model. Press **Hide MBD Overlay** to hide them.
 
-On the Huckster Interface the PDF is matched **by file name** , so give both files the same name:
+## No GD&T found in this CAD model
 
-```text
-bracket.step
-bracket.pdf
-```
+The panel shows this message when Gates finds no tolerances in the model.
 
-## What it extract
+![The GD&T panel when the file has no tolerances](../../src/data/images/docs-images/live-gdt-panel.png)
 
-- Dimensions with their limits , like `R 0.125 ±0.02`
-- Diameters , like `Ø 1.25 ±0.008`
-- Geometric tolerances with their datums , like `0.05 | D B C`
+Usually the STEP file has only the shape. Go back to your CAD program and export it again as AP242 with PMI. Upload the new file and run it again.
 
-Each one is connected with a line to the surface it belong to. The same list is in the side panel under **Tolerances**.
+Check the drawing too. The **GD&T** button has a green tick if the project has a PDF. Open it and make sure it is the drawing of this part.
 
-## Check the result
-
-1. Open the project and keep the PDF next to the model
-2. Compare the most critical tolerances first
-3. If one is wrong , remove it with the **x** next to it
-
-> The tolerances are used by the next checks and by the price. 2 minutes here save you a wrong quote later.
-
-To understand what Gates do with them , read [GD&T Results and Tolerances](#understanding-dfm-checks/gdt-results-and-tolerances).
+Next, read [GD&T Results and Tolerances](#understanding-dfm-checks/gdt-results-and-tolerances).

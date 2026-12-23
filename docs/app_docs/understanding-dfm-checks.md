@@ -1,39 +1,41 @@
 ---
 id: understanding-dfm-checks
 title: Understanding DfM Checks
-description: What Gates look at before it says a part can be made
+description: What Gates compares, and what you need to set first
 ---
 
-DfM mean Design for Manufacturing. The question is simple : can this part be made , with my machine , at a normal cost?
+DfM means Design for Manufacturing. The check tells you if your factory can make the part.
 
-![Issues found on a part](../../src/data/images/screenshot0.png)
+Gates finds the features on the part, like holes and pockets. Then it compares them with the rules in your [design playbook](#prepare-your-factory/manuf-contraints). It checks only the rules you wrote.
 
-## What is compared
+## Example
 
-Gates put 3 things together:
+You add this rule because your smallest drill is 2 mm:
 
-1. **The part** : its shape and its features
-2. **The drawing** : the GD&T and tolerances
-3. **Your factory** : machine , material and the rules in your design playbook
+`SELECT Error FROM holes WHERE ( diameter ) < 2 SAY "Hole is too small";`
 
-The same part can be fine in one factory and impossible in another. So the result is only as good as your [factory setup](#prepare-your-factory).
+A customer uploads a part with a 1.5 mm hole. Gates finds the hole and reads the diameter. You get an **Error** with the text "Hole is too small".
 
-## Examples of checks
+## Before you run a check
 
-| Issue | Why it is a problem |
-| --- | --- |
-| Undercut | The tool cant reach the surface |
-| Holes too close | The material between them can break |
-| Material too thin | The wall bend or vibrate during machining |
-| Sharp corner not possible | A round tool always leave a radius inside |
-| Tools not available | You dont have a tool for this feature |
+1. Upload the CAD file, or get it from an [endpoint](#connect-factory-cad-libraries/add-an-endpoint).
+2. Set the [material and the machine](#working-with-projects) in the project.
+3. Set a playbook on that machine.
 
-## From check to decision
+Add the PDF drawing if you have it. Use the same name as the CAD file.
 
-The numbers under each issue are the faces of the model where it was found. Gates show the problem , then a person decide to change the part , change the machine or accept it.
+## Check your playbooks
 
-## Go deeper
+Open [Design Playbook](https://app.floating-gates.com/?menu=Design+Playbook) and see **Playbook Coverage**.
 
-- [GD&T Results and Tolerances](#understanding-dfm-checks/gdt-results-and-tolerances)
-- [Issue Severity and Blocking Rules](#understanding-dfm-checks/issue-severity-and-blocking-rules)
-- [Reviewing Detected Issues](#working-with-projects/proj-output/reviewing-detected-issues)
+![Playbook coverage, with the number of rules](../../src/data/images/docs-images/live-playbook-coverage.png "full")
+
+- **Empty**: no rules. It checks nothing.
+- **Populated**: it has rules.
+- **Comprehensive**: 3 rules or more.
+
+## If there are no issues
+
+It means no rule matched. Still look at the part before production. If you find a problem that Gates missed, add a rule for it.
+
+Next, read about [severity](#understanding-dfm-checks/issue-severity-and-blocking-rules).

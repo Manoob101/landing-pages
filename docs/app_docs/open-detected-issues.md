@@ -1,36 +1,30 @@
 ---
 id: open-detected-issues
-title: Open new Issue
-description: Add a problem that only a person can see
+title: Open new Issues
+description: Write a question or a problem on a surface of the part
 ---
 
-Gates check your rules , but you know things that are not in the rules. Maybe a tool is broken , or the customer always complain about one edge. For this you can open an issue by hand.
+Open an issue when you have a question about the part, or when you see a problem that Gates did not find.
 
-![An issue opened by a person](../../src/data/images/docs-images/issue-card.png)
+![The form to open a new issue](../../src/data/images/docs-images/live-new-issue-form.png)
 
-## Create one
+1. Open the project and click **Issues** on the left.
+2. Press **Create New Issue**.
+3. Click the surface on the model. Check the surface number in the form.
+4. Write the problem in **Explain your need**.
+5. Choose **INFO**, **WARNING** or **ERROR**.
+6. Press **New issue**.
 
-1. Open the project
-2. In the side panel go to **Issues**
-3. Press **+ Create New Issue**
-4. Give it a clear title and say which surface it is about
+It goes to the list with the label **HUMAN FOUND**.
 
-Now it is in the same list with the issues found by Gates. It has the label **HUMAN FOUND** , so everybody know it come from a person.
+## What to write
 
-## Write a good title
+Write what you want to know. "Is this wall thickness ok for CNC?" is good. "Check this" is not.
 
-| Not clear | Better |
-| --- | --- |
-| Problem here | Slot 1-2 : tool not available |
-| Check this | Hole too close to the edge |
-| Wrong tolerance | 0.01 flatness need grinding |
+Write one problem in one issue. If you have two problems, open two issues.
 
-One problem , one issue. If you put 3 things in the same issue , nobody know when it can be closed.
+Use INFO for a question. Use WARNING if it can be a problem. Use ERROR only if the part cannot be made like this. See [Issue Severity and Blocking Rules](#understanding-dfm-checks/issue-severity-and-blocking-rules).
 
-## After that
+## Delete or close
 
-- People on the project can answer in the reply box
-- When it is solved , turn the switch from **ISSUE** to **OK**
-- Opened by mistake? Use the trash icon
-
-> If you open the same issue again and again on different parts , it should be a rule. Add it to your [Manufacturing Constraints](#prepare-your-factory/manuf-contraints) and Gates will look for it.
+Press the trash icon only if you made a mistake. If the question is answered, move the switch to **OK**. Then the answer stays in the project.

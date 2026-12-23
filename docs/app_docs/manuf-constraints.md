@@ -1,35 +1,47 @@
 ---
 id: manuf-contraints
 title: Manufacturing Constraints
-description: Register a design playbook to enforce rules on the device you have to produce.
+description: Write the rules of your factory in a design playbook
 ---
 
-Every factory has rules like "no wall under 1 mm on this machine". Usually they are in a PDF or in the head of one person. In Gates they go in the **Design Playbook** , and every file is checked against it.
+Write the limits of your factory in a **Design Playbook**. Gates checks every part against it.
 
-![An endpoint covered by the design playbook](../../src/data/images/docs-images/endpoint-playbook.png)
+## Create the playbook
 
-## What to put in it
+1. Turn on **Manufacturing Features Discovery** in [Factory Features](https://app.floating-gates.com/?menu=Factory+Features).
+2. Open [Design Playbook](https://app.floating-gates.com/?menu=Design+Playbook).
+3. Write a name, like `Bracket-AL6061`, and press **Add Playbook**.
 
-- Minimum wall thickness
-- Minimum distance between holes , and from a hole to the edge
-- Which shapes your tools cant reach
-- The tightest tolerance you can hold
+## Add a rule
 
-## One playbook , one machine
+Press the arrow to open the playbook. Go to **DfM Queries**.
 
-A playbook is attached to a machine. This pair is what the analysis use , because a wall that is fine for a CNC can be too thin for a 3D printer. So before you write the rules , set your [Production Machines](#prepare-your-factory/production-machines).
+![The rule builder](../../src/data/images/docs-images/live-playbook-rule.png "full")
 
-## Set it up
+Choose from the lists. You do not have to write any code.
 
-1. Open **Design Playbook** in the left menu
-2. Choose the machine
-3. Add your rules
-4. Run the analysis on a part you already know , and see if the result make sense
+- **SELECT**: Error, Warning or Info.
+- **FROM**: the feature, like Holes or Pockets.
+- **WHERE**: diameter or depth, and the number in mm.
+- **SAY**: the message people will see on the issue.
 
-If the menu is grey , your plan dont include it.
+This rule finds holes under 2 mm:
 
-## Check that it is used
+`SELECT Error FROM holes WHERE ( diameter ) < 2 SAY "Hole is too small";`
 
-Open [Endpoints](https://app.floating-gates.com/?menu=Endpoints). Each PC show **Covered by design Playbook: Yes** or **No**. If it say No , the files on that PC have no rules to be checked against.
+Check **Generated Query**. Then press **Add Query to Playbook**.
 
-> Start with the 5 rules that cost you most money when somebody forget them. Too many rules on day one give too many issues , and people stop reading.
+## Set it on a machine
+
+Do not skip this. Without it **Discover Issues** fails.
+
+![Choose the playbook on each machine](../../src/data/images/docs-images/live-machine-playbook.png "full")
+
+1. Open [Machines](https://app.floating-gates.com/?menu=Machines).
+2. Choose your playbook under **Design Playbook** on the machine card.
+3. Scroll down and press **Update Machine Fleet**.
+4. Press OK in the popup.
+
+It does not show a saved message. Reload the page to check it.
+
+Make separate playbooks for separate machines. A 3D printer and a CNC do not have the same limits.

@@ -1,33 +1,29 @@
 ---
 id: proj-output
 title: Project Output
-description: What you get back after a part is analysed
+description: The results you can get from one part
 ---
 
-When you run the analysis on a project , Gates dont do only one check. It go through 4 steps , and each step use the result of the one before.
+Set the [material and the machine](#working-with-projects) first. Then press the play button at the top of the project.
 
-![The 4 steps of Issue Discovery](../../src/data/images/docs-images/issue-discovery-panel.png)
+![The menu of the play button](../../src/data/images/docs-images/live-run-menu.png)
 
-## The 4 steps
+- **Extract Tolerances (3D/2D)**: reads the [GD&T](#working-with-projects/proj-output/gdnt-recognition) from the model or the PDF.
+- **Check 3D/2D differences**: compares the model with the drawing.
+- **Analyze Manufacturing Features**: finds the [holes, pockets and other features](#working-with-projects/proj-output/feature-recognition).
+- **Economic Analysis**: gives a [price](#working-with-projects/proj-output/automatic-quotations).
+- **Discover Issues**: runs tolerances, features and price, then finds the [issues](#working-with-projects/proj-output/reviewing-detected-issues).
 
-| Step | What it do | What you get |
-| --- | --- | --- |
-| Tolerance analysis | Read the GD&T , so later checks know which faces carry tolerances | Number of GD&T items found |
-| Manufacturing feature detection | Find holes , pockets , walls and other features | Number of features found |
-| Economic analysis | Estimate the cost from material , machine and tolerances | A quoted price |
-| Issue Discovery | Compare all the results and write the problems on the model | List of issues |
+Choose one. A panel opens on the right. Press the button at the bottom of the panel to start it.
 
-In the example above , Gates read 48 GD&T items and 112 features , then finish with no issues.
+## Get a price
 
-## Where to read each result
+Choose **Economic Analysis**. Write the quantity and pick a delivery date. Then press **Automatic Quote**. Without the date it does not calculate.
 
-- [GD&T Data Extraction](#working-with-projects/proj-output/gdnt-recognition)
-- [Feature Recognition](#working-with-projects/proj-output/feature-recognition)
-- [Economic Analysis](#working-with-projects/proj-output/automatic-quotations)
-- [Detected Issues](#working-with-projects/proj-output/reviewing-detected-issues)
+Use the price as an estimate only. The manufacturer reviews it before it is final.
 
-## Run it again
+## If an option is grey
 
-Changed the material , the machine or a tolerance? Press **Re-run Discovery** at the bottom of the panel. The old result was for the old choices.
+Open [Factory Features](https://app.floating-gates.com/?menu=Factory+Features) and turn on **Economic Analysis**, **Manufacturing Features Discovery** or **Issues Discovery**. If you cannot turn it on, check your plan.
 
-> 0 issues mean Gates found nothing against your rules. It dont replace your own design review.
+Run the analysis again when you change the material, the machine or the file.

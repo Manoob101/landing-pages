@@ -1,35 +1,37 @@
 ---
 id: working-with-projects
 title: What is a Project
-description: One part, its drawing, and everything Gates find about it
+description: One part, its drawing, and everything Gates knows about it
 ---
 
-A project is the place where one part lives inside Gates. It keep the CAD , the GD&T drawing , your choices and the results together , so nobody has to search in emails for the last version.
+A project is one part with its 3D model, drawing, material, machine and issues.
 
-![A project open in the workspace](../../src/data/images/docs-images/project-workspace.png "full")
+![A project open in the workspace](../../src/data/images/docs-images/live-project-workspace.png "full")
 
-## What is inside
+## Open a project
 
-- **CAD model.** The 3D part , you can rotate it and click its surfaces
-- **GD&T document.** The drawing in PDF. It is optional , but without it there is no drawing to read tolerances from
-- **Materials and manufacturing method.** What the part is made of and on which machine
-- **Tolerances and surface finish.** Read from the drawing or added by you
-- **Issues.** Problems found by Gates or written by a person
+Go to [Projects](https://app.floating-gates.com/?menu=Projects). Turn off **Show Committed Only** first. It is on by default and it hides new projects. Then click the project name.
 
-## Where projects come from
+Use the **Source** filter if the list is long. **Huckster Interface** is what customers and suppliers uploaded. **Internal Endpoints** is what Gates found on your factory PCs.
 
-| Source | How it start |
-| --- | --- |
-| Huckster Interface | A customer or supplier upload a file on your portal |
-| Internal endpoints | Gates find the file on a PC in your factory and sync it |
-| You | You create it by hand , see [Create a Project](#working-with-projects/create-a-project) |
+## Set the material and the machine
 
-In the [Projects page](https://app.floating-gates.com/?menu=Projects) you can filter by source , so customer work and internal work dont mix.
+Do this before anything else. The analysis needs both.
 
-> If a new project is not in the list , check the **Show Committed Only** filter. When it is ON , projects that are not committed yet are hidden.
+1. Press **Material** at the bottom. Choose one.
+2. Click the part. If you do not click the part, the material is not set.
+3. Press **Machine**. Choose one.
+4. Click the part again.
 
-## What happen next
+You only see the machines that work with that material. If your machine is missing, change the material or check your [Machines](https://app.floating-gates.com/?menu=Machines) page.
 
-1. The part is analysed , see [Project Output](#working-with-projects/proj-output)
-2. You or the customer fix the issues
-3. A price is agreed and the work start , see [Manufacturing Commitments](#working-with-projects/interact-with-your-first-order)
+Look for the green tick next to **Materials** and **Manufacturing Method**. Press **×** to remove one.
+
+## Other buttons
+
+- **GD&T** shows or hides the drawing.
+- **Finishes** sets the surface finish.
+- **Issues** on the left shows the problems.
+- The play button at the top runs the analysis.
+
+Go to [Project Output](#working-with-projects/proj-output) to see what you can run.

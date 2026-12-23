@@ -1,39 +1,35 @@
 ---
 id: issue-severity-and-blocking-rules
 title: Issue Severity and Blocking Rules
-description: Which issue to fix first, and who decides if the part can go on
+description: What Error, Warning and Info mean, and how to use them
 ---
 
-Not every issue has the same weight. The label on top of the issue tell you how serious it is.
+Every issue has a severity. Use it to decide what to fix first.
 
-![A warning opened by a person](../../src/data/images/docs-images/issue-card.png)
+![The 3 levels of severity](../../src/data/images/docs-images/live-severity.png)
 
-## The levels
+- **ERROR**: the part cannot be made like this. Fix it before production.
+- **WARNING**: it can be a problem. Somebody has to check it.
+- **INFO**: only a note.
 
-| Level | Meaning | Example |
-| --- | --- | --- |
-| Critical | The part cant be made like this | Undercut that no tool can reach |
-| Warning | It can be made , but with risk or extra cost | A flatness that need grinding |
-| Info | Good to know , nothing to change | A radius that match your tool |
+## Who sets it
 
-The second label tell who found it. **HUMAN FOUND** mean a person opened it.
+If a person [opened the issue](#working-with-projects/proj-output/open-detected-issues), that person chose it. If Gates found it, it comes from the rule in your [design playbook](#prepare-your-factory/manuf-contraints).
 
-## What block a part
+Use **Error** for something you cannot make:
 
-Gates flag , a person decide. It never change the CAD and it never throw away a file alone.
+`SELECT Error FROM holes WHERE ( diameter ) < 2 SAY "We have no drill under 2 mm";`
 
-An issue stay open until somebody turn the switch from **ISSUE** to **OK**. So a simple rule for your team can be:
+Use **Warning** for something you can make but want to check first:
 
-1. **Critical open** : dont send a price , dont start the machine
-2. **Warning open** : somebody technical must write a reply and close it
-3. **Only info** : go on
+`SELECT Warning FROM holes WHERE ( depth ) > 50 SAY "Deep hole, check the tool";`
 
-## Before you commit
+Do not use Error for everything. People will stop reading them.
 
-- Filter the Projects page with **Show Problematic Only**
-- Open each project and read the open issues
-- Close them with a reason , not only with a click
+## What blocks a part
 
-> If you accept a critical issue , write why. In 6 months somebody will ask.
+Use this in your team:
 
-To change what Gates look for , edit your [Manufacturing Constraints](#prepare-your-factory/manuf-contraints).
+1. Do not start production with an open ERROR.
+2. Reply to every WARNING before you move it to **OK**.
+3. Read the INFO. It does not block anything.

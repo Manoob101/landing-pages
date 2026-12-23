@@ -4,41 +4,36 @@ title: Mistral
 description: Register the AI Connect MCP server with Mistral using your Gates API key.
 ---
 
-With this connection you can ask Mistral about your parts , and it get the answer from Gates.
+Connect Mistral to Gates and ask about your parts in the chat.
 
-## 1. Get the key
+## Get the API key
 
-Open the [Licence and API Key page](https://app.floating-gates.com/profile) , press **Generate** and copy the key. It is shown only one time , so save it.
+Click your name at the bottom left. Open **API keys & Licences**. Press **Generate** under **Set API keys** and copy the key.
 
-## 2. Add the connector
+![Where to generate the API key](../../src/data/images/docs-images/live-api-keys.png "full")
 
-Open [Mistral Studio](https://console.mistral.ai/connectors) , go to **Connectors** and press **New connector**. Choose a custom one and fill it like this:
+Do not share this key. It gives access to your factory data.
 
-![Custom connector in Mistral](../../src/data/images/docs-images/custom-connector.png)
+## Add the connector
+
+Open [Connectors](https://console.mistral.ai/connectors) in Mistral and create a new custom connector.
+
+![The custom connector form in Mistral](../../src/data/images/docs-images/custom-connector.png)
 
 | Field | Value |
 | --- | --- |
 | Server | `https://app.floating-gates.com/api/mcp` |
-| Title | Floating Gates |
 | Authentication Method | Custom |
 | Connection header | Authorization |
 | Global header | Bearer |
-| Value | Your Gates API key |
+| Value | Your API key |
 
-To see the last 2 fields , turn on **Advanced headers settings**. Then press **Create and connect**.
+Create it and connect.
 
-## 3. Try it
+## Test it
 
-Start a chat , select the Floating Gates connector and ask something simple:
+Start a new chat and select the connector. Ask "Did you find any issues today?"
 
-> Did you find any issues today?
+![Mistral answers with data from Gates](../../src/data/images/mistral_output.png)
 
-![Mistral answer with the issues of the day](../../src/data/images/mistral_output.png)
-
-## If it dont work
-
-- Copy the key again , without spaces
-- Did you rotate or revoke the key? The old one stop working
-- Check the server address , it must finish with `/api/mcp`
-
-> The key open your factory data. Dont put it in a chat or in a shared document.
+If it does not connect, copy the key again and check that there is no space in it. Check that the server ends with `/api/mcp`. If you generated a new key, change it in Mistral too.

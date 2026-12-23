@@ -1,33 +1,40 @@
 ---
 id: cad-revisions
 title: CAD Revisions
-description: How Gates stay on the latest version of your files
+description: Keep all the versions of a part in one project
 ---
 
-Parts change all the time. The risk is that somebody check version 2 while the designer already saved version 3. Gates avoid this by reading the file from the place where it is saved.
+Use **Revisions** to keep all versions of a part in one project.
 
-![Files found on an endpoint and the projects linked to them](../../src/data/images/docs-images/endpoint-files.png "full")
+![A project with 5 revisions](../../src/data/images/docs-images/live-project-revisions.png "full")
 
-## How it work
+Turn it on in [Factory Features](https://app.floating-gates.com/?menu=Factory+Features). It is available from the Pro plan.
 
-1. The [Good2Manufacture Client](#connect-factory-cad-libraries/good2manufactured) watch the folder you registered
-2. When the server ask for a file , the client give the latest revision
-3. The file stay linked to its project , so the checks run on the current geometry
+## Upload the versions
 
-You dont need to upload the same part again after every change.
+1. Open your Huckster Interface. Write your email and press **Continue**.
+2. Drop all STEP files of the part in the CAD box. Every file becomes one revision.
+3. Drop the PDF drawings in the GD&T box if you have them.
+4. Press **New project**.
 
-## What to look at
+Use the same name for the PDF and the STEP. `clutch2.pdf` goes with `clutch2.step`.
 
-- **Linked target projects.** The project that belong to each file
-- **Run count.** How many times the file was analysed
-- **Discovered CAD geometries.** The full path of the file on that PC
+Upload only versions of the same part. Make a new project for a different part.
 
-## After a design change
+## Compare them
 
-1. Save the CAD in the same folder , with the same name
-2. Open [Endpoints](https://app.floating-gates.com/?menu=Endpoints) and press **Run Issue Finder Now**
-3. Open the project and check if the old issues are gone
+Open the project and press the branch icon at the top.
 
-> Same file name keep it simple. A copy called `part_final_v2.step` is a different file for Gates.
+![The revision history of a clutch part](../../src/data/images/docs-images/live-revision-history.png "full")
 
-CAD version history is part of the Enterprise plan , see [Pricing](https://floating-gates.com/pricing).
+The green row is the **Committed** revision, the one you use now. All other rows are compared with it. Here revision 5 has a boss height of 9.3 and not 8.1, and one hole pattern is removed.
+
+Press the arrow to use another revision. Press **Project** to go back to the 3D model.
+
+## Add a new version
+
+Use the form on the same page. Drop the file, write a label like Rev B and what you changed. Press **Add revision**.
+
+![Add a revision to an existing project](../../src/data/images/docs-images/live-add-revision.png "full")
+
+For files on an [endpoint](#connect-factory-cad-libraries/add-an-endpoint) you do not need to upload. The client sends the latest version from the folder.

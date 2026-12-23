@@ -1,35 +1,26 @@
 ---
 id: feature-recognition
 title: Feature Recognition
-description: Find the holes, pockets and walls that a machine has to make
+description: Find the holes, pockets and other features on a part
 ---
 
-For a CAD viewer a part is only surfaces. For a machinist it is holes , pockets , slots and walls. Feature recognition give Gates the machinist view.
+Feature recognition finds the holes, pockets, slots and thin walls on the 3D model. The rules in your [design playbook](#prepare-your-factory/manuf-contraints) use them.
 
-![112 features recognized on one part](../../src/data/images/docs-images/feature-detection.png)
+![Features found on a part](../../src/data/images/docs-images/feature-detection.png)
 
-## Why it matter
+## Run it
 
-Most manufacturing problems belong to a feature , not to the whole part. Some examples:
+1. Turn on **Manufacturing Features Discovery** in [Factory Features](https://app.floating-gates.com/?menu=Factory+Features). It is available from the Pro plan.
+2. Open the project. Set the material and the machine.
+3. Press the play button and choose **Analyze Manufacturing Features**.
+4. Press **Run Feature Recognition**.
 
-- 2 holes too close to each other
-- A wall too thin for the material
-- An undercut that a 3-axis tool cant reach
-- A slot where no tool is available
+![The feature panel](../../src/data/images/docs-images/live-feature-panel.png)
 
-If Gates know where the features are , it can check each one against your machine and your rules.
+See the list in **Features**. Use **Part Setup** to check the material and machine of every solid. **Console** shows the messages of the solver.
 
-## How it work
+## If it shows 0 features
 
-Gates map the features and how they are connected to each other , like a graph. So it see that a hole is near a wall , not only that there is a hole. More about it in [Gates components](#core-components).
+The result can be 0 even when the part has visible holes. Always look at the part before you accept it.
 
-## Turn it on
-
-1. Open [Factory Features](https://app.floating-gates.com/?menu=Factory+Features)
-2. Set **Manufacturing Features Discovery** to ON
-
-If the switch is grey , your plan dont include it. Feature recognition start from the Standard plan.
-
-## Read the result
-
-The number of features is shown in the Issue Discovery panel. When a feature has a problem , you see its name in the issue , for example `Slot/1-2: Tools Not Available`.
+Check **Part Setup** first. Press **Re-run Analysis**. If it is still 0, check the part by hand and [open an issue](#working-with-projects/proj-output/open-detected-issues) for what you find.

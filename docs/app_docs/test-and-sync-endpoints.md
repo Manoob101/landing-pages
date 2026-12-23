@@ -1,36 +1,37 @@
 ---
 id: test-and-sync-endpoints
 title: Test and Sync Endpoints
-description: Check that a PC answers, then bring its files into projects
+description: Check the connection and bring the files into projects
 ---
 
-After you add an endpoint , check that the server can really see it. Then sync the files.
+Test the endpoint right after you [add it](#connect-factory-cad-libraries/add-an-endpoint).
 
-![Two endpoints , one open with its files](../../src/data/images/docs-images/2-endpoints.png "full")
+![Two endpoints, one open with its files](../../src/data/images/docs-images/2-endpoints.png "full")
 
-## Test it
+1. Open [Endpoints](https://app.floating-gates.com/?menu=Endpoints).
+2. Press **Test Presence**.
+3. Open the endpoint. **Remote Directory Found** must say **Reachable**.
 
-1. Open [Endpoints](https://app.floating-gates.com/?menu=Endpoints)
-2. Press **Test Presence** on the top right
-3. Open the endpoint and look at **Remote Directory Found**. It should say **Reachable**
+## Get the files
 
-## Sync the files
+1. Press **Find Files** to see the CAD files in the folder.
+2. Press **Sync Files to Projects** to make projects from them.
+3. Press **Run Issue Finder Now** to check them.
 
-| Button | What it do |
-| --- | --- |
-| Find Files | Look in the folder and list the CAD it find |
-| Sync Files to Projects | Make a project for the files , or update the linked one |
-| Run Issue Finder Now | Start the analysis without waiting |
-| Trash icon | Remove the endpoint from Gates |
-
-Use them in this order , from left to right. The files appear under **Discovered CAD geometries** and the projects under **Linked target projects**. Click a project name to open it.
+Then open [Projects](https://app.floating-gates.com/?menu=Projects) and look under **Projects from Internal Endpoints**.
 
 ## If it is not reachable
 
-- Is the PC on and connected to the network?
-- Is the client running? In the terminal it should say `Server listening on port 9997`
-- Is port 9997 open in the firewall?
-- Is the IP still the same?
-- Is the path correct? Check for a typing mistake
+Go to the PC and check:
 
-Most of the time it is the firewall. Install steps for [Windows](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured-win) , [Linux](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured) and [macOS](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured-mac) show how to open it.
+- Is it on, and on the same network?
+- Is the client running? Start it again if somebody restarted the PC. See [Windows](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured-win), [Linux](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured) or [macOS](#connect-factory-cad-libraries/good2manufactured/install-good2manufactured-mac).
+- Is port 9997 open?
+- Did the IP change?
+- Is the folder path correct?
+
+## Infrastructure Status
+
+![Infrastructure Status with no endpoints yet](../../src/data/images/docs-images/live-endpoint-status.png "full")
+
+This is the page with no endpoints. **Directory Links** counts the folders Gates can reach. **Libraries Covered by Design Playbook** counts the endpoints with [rules](#prepare-your-factory/manuf-contraints).

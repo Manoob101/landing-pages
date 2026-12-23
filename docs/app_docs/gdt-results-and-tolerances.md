@@ -1,38 +1,36 @@
 ---
 id: gdt-results-and-tolerances
 title: GD&T Results and Tolerances
-description: How to read the tolerances and what they do to cost and issues
+description: Read the tolerances and compare them with your machine
 ---
 
-After the drawing is read , the tolerances are listed in the project next to the material and the machine.
+Run the [GD&T extraction](#working-with-projects/proj-output/gdnt-recognition) first. The tolerances show on the model and in the panel.
 
-![Material , machine and tolerances of a project](../../src/data/images/docs-images/project-side-panel.png)
+![Tolerances on the 3D model](../../src/data/images/docs-images/gdt-on-model.png)
 
-## Read one line
+Read the values under **Found Tolerances**. Press **Hide MBD Overlay** if the labels cover the part.
 
-`0.05 in | D B C` mean:
+## Compare with your machine
 
-- the symbol in front is the type of control , here a surface profile
-- **0.05 in** is the size of the zone where the surface must stay
-- **D B C** are the datums , the surfaces you measure from , in this order
+Find the smallest tolerance in the list. Compare it with the precision of your machine. You can see it on the [Machines](https://app.floating-gates.com/?menu=Machines) page.
 
-## Typical issues
-
-| Issue | What to do |
+| Machine | Precision |
 | --- | --- |
-| Dimensional tolerance too small | Relax it , or choose a more precise machine |
-| Tolerance uncorrelated | Gates cant connect it to a surface. Check the drawing |
+| FDM 3D Printer | ±0.1 mm |
+| SLS 3D Printer | ±0.03 mm |
+| CNC 3-Axis | ±0.01 mm |
+| SLA 3D Printer | ±0.005 mm |
 
-## Is it too tight?
+If the drawing says ±0.05 mm, use the CNC. The FDM printer cannot do it.
 
-Each machine has a precision. On the Machines page , for example , FDM show ±0.1 mm , SLS ±0.03 mm and SLA ±0.005 mm. If the drawing ask ±0.01 mm and the part go on an FDM printer , it will not work.
+If no machine can do it, ask the designer if the part really needs that tolerance.
 
-## Tolerance and price
+## Check the values
 
-Tight tolerance cost more. The surcharge come from the table you set in [Economics](#prepare-your-factory/economics) , and it is a separate line in the quote.
+AI reads the values from the PDF, so check them.
 
-> Before you pay for a tight tolerance , ask if the part really need it. Many times ±0.05 do the same job as ±0.01.
+1. Press **GD&T** to open the drawing.
+2. Compare the important values.
+3. Check the units. Some drawings are in inches, not mm.
 
-## Wrong value?
-
-Remove it with the **x** and compare again with the PDF. See [GD&T Data Extraction](#working-with-projects/proj-output/gdnt-recognition).
+If a value is wrong, [open an issue](#working-with-projects/proj-output/open-detected-issues) on that surface.
